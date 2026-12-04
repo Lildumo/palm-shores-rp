@@ -17,22 +17,22 @@ export async function getServerStatus(): Promise<ServerStatus> {
     )
 
     if (!res.ok) {
-      return { online: false, players: 0, maxPlayers: 64 }
+      return { online: false, players: 0, maxPlayers: 10 }
     }
 
     const json = await res.json()
     const data = json?.Data
 
     if (!data) {
-      return { online: false, players: 0, maxPlayers: 64 }
+      return { online: false, players: 0, maxPlayers: 10 }
     }
 
     return {
       online: true,
       players: Number(data.clients ?? 0),
-      maxPlayers: Number(data.sv_maxclients ?? 64),
+      maxPlayers: Number(data.sv_maxclients ?? 10),
     }
   } catch {
-    return { online: false, players: 0, maxPlayers: 64 }
+    return { online: false, players: 0, maxPlayers: 10 }
   }
 }
