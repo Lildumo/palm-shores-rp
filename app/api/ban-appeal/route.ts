@@ -49,11 +49,11 @@ async function verifyBanPermsReviewer(userId: string) {
     const discordUserId = accRes.rows[0]?.accountId
     if (!discordUserId) return { allowed: false, reviewerTag: null }
 
-    const res = await fetch(
-      `https://discord.com{guildId}/members/\({discordUserId}`, { headers: { Authorization: `Bot \){botToken}` },
-        cache: 'no-store',
-      },
-    )
+    const endpoint = ['https://discord.com', 'api/v10/guilds', guildId, 'members', discordUserId].join('/')
+    const res = await fetch(endpoint, {
+      headers: { Authorization: 'Bot ' + botToken },
+      cache: 'no-store',
+    })
     if (!res.ok) return { allowed: false, reviewerTag: null }
 
     const member = await res.json()
@@ -96,10 +96,7 @@ export async function POST(req: Request) {
     const cleanMessage = String(appealMessage).trim().slice(0, 4000)
 
     const result = await pool.query(
-      `INSERT INTO "ban_appeals"
-        (id, user_id, discord_name, discord_id, character_name, ban_reason, appeal_message)
-       VALUES (\$1, \$2, \$3, \$4, \$5, \$6, \$7)
-       RETURNING *`,
+      'INSERT INTO "ban_appeals" (id, user_id, discord_name, discord_id, character_name, ban_reason, appeal_message) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *',
       [id, session.user.id, cleanDiscordName, cleanDiscordId, cleanCharacter, cleanReason, cleanMessage],
     )
 
@@ -116,14 +113,14 @@ export async function POST(req: Request) {
               fields: [
                 {
                   name: 'Discord Account',
-                  value: cleanDiscordId ? `\({cleanDiscordName} (<@\){cleanDiscordId}>)` : cleanDiscordName,
+                  value: cleanDiscordId ? cleanDiscordName + ' (<@' + cleanDiscordId + '>)' : cleanDiscordName,
                   inline: true,
                 },
                 { name: 'Character / Steam', value: cleanCharacter, inline: true },
                 { name: 'Ban Reason', value: cleanReason },
                 { name: 'Appeal Statement', value: cleanMessage.slice(0, 1024) },
               ],
-              footer: { text: `Appeal ID: \${id}` },
+              footer: { text: 'Appeal ID: ' + id },
               timestamp: new Date().toISOString(),
             },
           ],
@@ -172,13 +169,7 @@ export async function PATCH(req: Request) {
     const reviewerName = String(reviewerTag || session.user.name || 'Staff').slice(0, 100)
 
     const result = await pool.query(
-      `UPDATE "ban_appeals"
-       SET status = \$1,
-           staff_response = \$2,
-           reviewed_by = \$3,
-           reviewed_at = NOW()
-       WHERE id = \$4
-       RETURNING *`,
+      'UPDATE "ban_appeals" SET status = $1, staff_response = $2, reviewed_by = $3, reviewed_at = NOW() WHERE id = $4 RETURNING *',
       [status, cleanResponse || null, reviewerName, id],
     )
 
@@ -202,13 +193,18 @@ export async function PATCH(req: Request) {
                 {
                   name: 'Applicant',
                   value: updated.discord_id
-                    ? `\${updated.discord_name} (<@\({updated.discord_id}>)` : updated.discord_name, inline: true, }, { name: 'Character / Steam', value: updated.character_name \vert{}\vert{} 'N/A', inline: true }, { name: 'Reviewed By', value: `\){reviewerName}:`, inline: true },
+                    ? updated.discord_name + ' (<@' + updated.discord_id + '>)'
+                    : updated.discord_name,
+                  inline: true,
+                },
+                { name: 'Character / Steam', value: updated.character_name || 'N/A', inline: true },
+                { name: 'Reviewed By', value: reviewerName + ':', inline: true },
                 {
                   name: 'Staff Response',
                   value: cleanResponse || 'No additional notes provided.',
                 },
               ],
-              footer: { text: `Appeal ID: \${updated.id}` },
+              footer: { text: 'Appeal ID: ' + updated.id },
               timestamp: new Date().toISOString(),
             },
           ],
