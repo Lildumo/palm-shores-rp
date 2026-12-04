@@ -7,6 +7,7 @@ const siteOrigin = (process.env.BETTER_AUTH_URL || 'https://' + 'palmshoresrp.ve
 export const auth = betterAuth({
   database: new Pool({
     connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
   }),
   baseURL: siteOrigin,
   trustedOrigins: [siteOrigin],
