@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 }
 
 const tools = [
-  { icon: Car, title: 'My vehicles', body: 'Manage the cars you own through CaliGarage.' },
+  { icon: Car, title: 'My vehicles', body: 'Manage the cars you own in Palm Shores RP.' },
   { icon: Tag, title: 'My tags', body: 'See your roles and in-game tags.' },
   { icon: Gavel, title: 'Ban appeal', body: 'Request a review of a ban on your account.' },
 ]
