@@ -1,11 +1,14 @@
 export const site = {
-  name: 'California Roleplay',
-  serverAddress: 'fivem.calirp.gg',
-  connectUrl: 'fivem://connect/fivem.calirp.gg',
-  discordUrl: 'https://discord.gg/calirp',
+  name: 'Palm Shores RP',
+  shortName: 'PSRP',
+  description:
+    "Anyone can join, there's no whitelist. Make a character and play it your way: police, fire and EMS, a crew, a business, or just a normal life.",
+  cfxId: 'a4x4l53',
+  serverAddress: 'cfx.re/join/a4x4l53',
+  connectUrl: 'fivem://connect/cfx.re/join/a4x4l53',
+  discordUrl: 'https://discord.gg/psrpv2',
   signInUrl: '/sign-in',
   accountUrl: '/account',
-  banAppealUrl: '#ban-appeal',
-  playersOnline: 88,
-  maxPlayers: 200,
-}
+  banAppealUrl: '/ban-appeal',
+} as const
+
