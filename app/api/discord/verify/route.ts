@@ -33,7 +33,7 @@ export async function GET() {
     }
 
     const discordRes = await fetch(
-      `https://discord.com{guildId}/members/${discordUserId}`,
+      `https://discord.com/api/v10/guilds/${guildId}/members/${discordUserId}`,
       {
         headers: { Authorization: `Bot ${botToken}` },
         cache: 'no-store',
