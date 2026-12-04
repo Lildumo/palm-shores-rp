@@ -22,9 +22,7 @@ async function getDiscordMemberInfo(discordUserId: string) {
 
   try {
     const res = await fetch(
-      `https://discord.com{guildId}/members/${discordUserId}`,
-      {
-        headers: { Authorization: `Bot ${botToken}` },
+      `https://discord.com{guildId}/members/\({discordUserId}`, { headers: { Authorization: `Bot \){botToken}` },
         cache: 'no-store',
       },
     )
