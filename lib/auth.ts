@@ -3,6 +3,7 @@ import { nextCookies } from 'better-auth/next-js'
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || 'https://vercel.app',
+  trustedOrigins: ['https://vercel.app'],
   secret: process.env.BETTER_AUTH_SECRET || 'YYe2aIMUwkwFuy6ftnVPVecjWTW11G2MRERBZ0409iU=',
   session: {
     cookieCache: {
