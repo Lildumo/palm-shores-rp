@@ -1,6 +1,5 @@
 'use client'
 
-import { UserMenu } from '@/components/user-menu'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -15,7 +14,7 @@ import {
   Tag,
 } from 'lucide-react'
 import { Logo } from '@/components/brand-icons'
-import { SignOutButton } from '@/components/sign-out-button'
+import { UserMenu } from '@/components/user-menu'
 import { site } from '@/lib/site'
 
 type PortalShellProps = {
@@ -69,6 +68,7 @@ export function PortalShell({ user, playersOnline, maxPlayers, children }: Porta
 
   return (
     <div className="flex min-h-svh bg-background text-foreground">
+      {/* Left Sidebar */}
       <aside className="relative hidden w-60 shrink-0 flex-col border-r border-border/60 bg-card/40 md:flex">
         <div className="flex h-14 items-center border-b border-border/60 px-4">
           <Link href="/">
@@ -106,6 +106,7 @@ export function PortalShell({ user, playersOnline, maxPlayers, children }: Porta
           ))}
         </nav>
 
+        {/* Bottom-Left City Pulse & Skyline */}
         <div className="relative mt-auto overflow-hidden border-t border-border/60 p-4 pt-5">
           <div className="relative z-10">
             <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -133,7 +134,9 @@ export function PortalShell({ user, playersOnline, maxPlayers, children }: Porta
         </div>
       </aside>
 
+      {/* Main Content Area */}
       <div className="flex flex-1 flex-col">
+        {/* Top Bar */}
         <header className="flex h-14 items-center justify-between border-b border-border/60 bg-background/80 px-6 backdrop-blur">
           <div className="flex items-center gap-2 md:hidden">
             <Link href="/">
@@ -153,24 +156,11 @@ export function PortalShell({ user, playersOnline, maxPlayers, children }: Porta
             >
               {site.serverAddress}
             </a>
-            <div className="flex items-center gap-2 rounded-full border border-border/70 bg-card px-2.5 py-1">
-              {user.image ? (
-                <img
-                  src={user.image}
-                  alt={user.name || 'User'}
-                  className="size-5 rounded-full object-cover"
-                />
-              ) : (
-                <span className="flex size-5 items-center justify-center rounded-full bg-primary/20 text-[10px] font-bold text-accent">
-                  {(user.name || 'P')[0]?.toUpperCase()}
-                </span>
-              )}
-              <span className="text-xs font-semibold">{user.name || 'Player'}</span>
-            </div>
-            <SignOutButton />
+            <UserMenu user={user} />
           </div>
         </header>
 
+        {/* Page Content */}
         <main className="flex-1 p-6 md:p-10">{children}</main>
       </div>
     </div>
