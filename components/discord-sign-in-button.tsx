@@ -22,8 +22,9 @@ export function DiscordSignInButton({ callbackURL = '/account' }: { callbackURL?
     setPending(true)
     const { error: signInError } = await signIn.social({
       provider: 'discord',
-      callbackURL,
+      callbackURL: `${window.location.origin}/account`,
     })
+
     if (signInError) {
       console.error('Discord sign-in failed', signInError)
       setError('Could not reach Discord. Please try again.')
