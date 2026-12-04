@@ -1,9 +1,15 @@
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { Pool } from 'pg'
 import { BanAppealForm } from '@/components/ban-appeal-form'
 import { PortalShell } from '@/components/portal-shell'
 import { getSession } from '@/lib/auth'
 import { getServerStatus } from '@/lib/fivem'
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+})
 
 export default async function BanAppealPage() {
   const [session, status] = await Promise.all([
@@ -15,27 +21,28 @@ export default async function BanAppealPage() {
     redirect('/sign-in?next=/ban-appeal')
   }
 
+  let discordId = ''
+  try {
+    const res = await pool.query(
+      'SELECT "accountId" FROM "account" WHERE "userId" = $1 AND "providerId" = $2 LIMIT 1',
+      [session.user.id, 'discord'],
+    )
+    discordId = res.rows[0]?.accountId || ''
+  } catch {
+    discordId = ''
+  }
+
   return (
     <PortalShell
       user={session.user}
       playersOnline={status.players}
       maxPlayers={status.maxPlayers}
     >
-      <div className="mx-auto max-w-2xl space-y-6">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-accent">
-            Account Review
-          </p>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">
-            Submit a Ban Appeal
-          </h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Provide clear details about your ban. Staff review appeals regularly and follow up via Discord.
-          </p>
-        </div>
-
-        <BanAppealForm defaultDiscordName={session.user.name || ''} />
-      </div>
+      <BanAppealForm
+        discordName={session.user.name || 'Discord User'}
+        discordId={discordId}
+        discordImage={session.user.image || null}
+      />
     </PortalShell>
   )
 }
