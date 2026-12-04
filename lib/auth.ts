@@ -2,7 +2,8 @@ import { betterAuth } from 'better-auth'
 import { nextCookies } from 'better-auth/next-js'
 import { Pool } from 'pg'
 
-const siteOrigin = (process.env.BETTER_AUTH_URL || 'https://' + 'palmshoresrp.vercel.app').replace(/\/$/, '')
+const rawUrl = process.env.BETTER_AUTH_URL || 'https://vercel.app'
+const siteOrigin = new URL(rawUrl).origin
 
 export const auth = betterAuth({
   database: new Pool({
@@ -10,12 +11,13 @@ export const auth = betterAuth({
     ssl: { rejectUnauthorized: false },
   }),
   baseURL: siteOrigin,
+  basePath: '/api/auth',
   trustedOrigins: [siteOrigin],
   secret: process.env.BETTER_AUTH_SECRET || 'YYe2aIMUwkwFuy6ftnVPVecjWTW11G2MRERBZ0409iU=',
   socialProviders: {
     discord: {
-      clientId: process.env.DISCORD_CLIENT_ID!,
-      clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+      clientId: process.env.DISCORD_CLIENT_ID || '',
+      clientSecret: process.env.DISCORD_CLIENT_SECRET || '',
     },
   },
   plugins: [nextCookies()],
