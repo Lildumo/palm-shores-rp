@@ -21,11 +21,11 @@ async function getDiscordMemberInfo(discordUserId: string) {
   }
 
   try {
-    const res = await fetch(
-      `https://discord.com{guildId}/members/\({discordUserId}`, { headers: { Authorization: `Bot \){botToken}` },
-        cache: 'no-store',
-      },
-    )
+    const endpoint = ['https://discord.com', 'api/v10/guilds', guildId, 'members', discordUserId].join('/')
+    const res = await fetch(endpoint, {
+      headers: { Authorization: 'Bot ' + botToken },
+      cache: 'no-store',
+    })
     if (!res.ok) return { canReview: false, serverNickname: null }
 
     const member = await res.json()
