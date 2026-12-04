@@ -19,8 +19,8 @@ export const auth = betterAuth({
   },
   socialProviders: {
     discord: {
-      clientId: process.env.DISCORD_CLIENT_ID || '',
-      clientSecret: process.env.DISCORD_CLIENT_SECRET || '',
+      clientId: process.env.DISCORD_CLIENT_ID || '1578431459583197316',
+      clientSecret: process.env.DISCORD_CLIENT_SECRET || 'dLkgxuKpMK_svGX2v3SyfvFa6CcWqy-6',
     },
   },
   plugins: [nextCookies()],
