@@ -16,6 +16,7 @@ export async function GET() {
 
   const botToken = process.env.DISCORD_BOT_TOKEN
   const guildId = process.env.DISCORD_GUILD_ID || '1527894219635687517'
+  const memberRoleId = process.env.DISCORD_MEMBER_ROLE_ID || ''
 
   if (!botToken || !guildId) {
     return NextResponse.json({ verified: false, reason: 'missing_bot_or_guild_env' })
@@ -32,7 +33,7 @@ export async function GET() {
     }
 
     const discordRes = await fetch(
-      `https://discord.com/api/v10/guilds/${guildId}/members/${discordUserId}`,
+      `https://discord.com{guildId}/members/${discordUserId}`,
       {
         headers: { Authorization: `Bot ${botToken}` },
         cache: 'no-store',
@@ -44,9 +45,12 @@ export async function GET() {
     }
 
     const member = await discordRes.json()
+    const roles: string[] = Array.isArray(member.roles) ? member.roles : []
+    const hasMemberRole = memberRoleId ? roles.includes(memberRoleId) : true
+
     return NextResponse.json({
-      verified: true,
-      roles: member.roles ?? [],
+      verified: hasMemberRole,
+      roles,
     })
   } catch {
     return NextResponse.json({ verified: false })
