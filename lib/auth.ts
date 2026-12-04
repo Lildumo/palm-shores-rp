@@ -1,9 +1,11 @@
 import { betterAuth } from 'better-auth'
 import { nextCookies } from 'better-auth/next-js'
 
+const siteOrigin = process.env.BETTER_AUTH_URL || 'https://' + 'palmshoresrp.vercel.app'
+
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL || 'https://vercel.app',
-  trustedOrigins: ['https://vercel.app'],
+  baseURL: siteOrigin,
+  trustedOrigins: [siteOrigin],
   secret: process.env.BETTER_AUTH_SECRET || 'YYe2aIMUwkwFuy6ftnVPVecjWTW11G2MRERBZ0409iU=',
   session: {
     cookieCache: {
@@ -19,8 +21,8 @@ export const auth = betterAuth({
   },
   socialProviders: {
     discord: {
-      clientId: process.env.DISCORD_CLIENT_ID || '1578431459583197316',
-      clientSecret: process.env.DISCORD_CLIENT_SECRET || 'dLkgxuKpMK_svGX2v3SyfvFa6CcWqy-6',
+      clientId: process.env.DISCORD_CLIENT_ID || '',
+      clientSecret: process.env.DISCORD_CLIENT_SECRET || '',
     },
   },
   plugins: [nextCookies()],
