@@ -189,3 +189,4 @@ export function BanAppealQueue({ appeals, staffDisplayName, onUpdated }: QueuePr
     </section>
   )
 }
+
