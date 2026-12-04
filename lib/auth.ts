@@ -3,13 +3,18 @@ import { nextCookies } from 'better-auth/next-js'
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || 'https://vercel.app',
-  secret: process.env.BETTER_AUTH_SECRET || 'fallback-secret-change-in-vercel-env-123456',
+  secret: process.env.BETTER_AUTH_SECRET || 'YYe2aIMUwkwFuy6ftnVPVecjWTW11G2MRERBZ0409iU=',
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: 60 * 60 * 24 * 7,
+      maxAge: 60 * 60 * 24 * 7, // 7 days
       strategy: 'jwe',
+      refreshCache: true,
     },
+  },
+  account: {
+    storeStateStrategy: 'cookie',
+    storeAccountCookie: true,
   },
   socialProviders: {
     discord: {
