@@ -2,9 +2,8 @@ import { ChevronDown } from 'lucide-react'
 import { FiveMMark } from '@/components/brand-icons'
 import { CtaButtons } from '@/components/cta-buttons'
 import { Skyline, Stars } from '@/components/skyline'
-import { site } from '@/lib/site'
 
-export function Hero() {
+export function Hero({ playersOnline = 0 }: { playersOnline?: number }) {
   return (
     <section
       id="top"
@@ -14,7 +13,7 @@ export function Hero() {
       <Skyline />
       <div className="relative z-10 flex max-w-2xl flex-col items-center gap-6 pb-32 text-center">
         <h1 className="animate-rise text-balance text-5xl font-extrabold leading-none tracking-tight md:text-7xl">
-          California based
+          Palm Shores
           <span className="mt-2 flex items-center justify-center gap-3">
             <FiveMMark className="size-10 md:size-14" />
             <span className="text-sunset">FiveM</span> RP
@@ -28,7 +27,7 @@ export function Hero() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-online opacity-75" />
             <span className="relative inline-flex size-1.5 rounded-full bg-online" />
           </span>
-          {site.playersOnline} players online
+          {playersOnline} players online
         </p>
         <div className="animate-rise [animation-delay:280ms]">
           <CtaButtons />

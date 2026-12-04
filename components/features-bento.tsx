@@ -5,7 +5,7 @@ const features = [
   {
     icon: CarFront,
     title: 'Custom cars',
-    body: "Custom imports and emergency vehicles you won't find on a stock server. You buy and manage yours through CaliGarage in this portal.",
+    body: "Custom imports and emergency vehicles you won't find on a stock server. View and manage yours right in the portal.",
     tone: 'text-accent',
     span: 'md:col-span-2',
   },

@@ -1,4 +1,4 @@
-import { Snail } from 'lucide-react'
+import { Snail, TreePalm } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function DiscordIcon({ className }: { className?: string }) {
@@ -17,12 +17,10 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2 text-sm font-bold tracking-tight">
       <span className="flex size-7 items-center justify-center rounded-md bg-primary/20 text-accent">
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
-          <path d="M5 3h4l1 3h4l1-3h4l-1 7-3 2v9h-2v-6h-2v6H9v-9l-3-2z" />
-        </svg>
+        <TreePalm className="size-4" aria-hidden="true" />
       </span>
       <span>
-        California <span className="text-accent">Roleplay</span>
+        Palm Shores <span className="text-accent">RP</span>
       </span>
     </span>
   )
