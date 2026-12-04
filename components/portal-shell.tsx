@@ -1,5 +1,6 @@
 'use client'
 
+import { UserMenu } from '@/components/user-menu'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
