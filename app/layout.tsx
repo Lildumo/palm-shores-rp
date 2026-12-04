@@ -10,9 +10,9 @@ const jakarta = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'California Roleplay — California based FiveM RP',
+  title: 'Palm Shores Roleplay — Los Santos based FiveM RP',
   description:
-    'Anyone can join, there is no whitelist. Play police, fire and EMS, a crew, a business, or just a normal life on California Roleplay.',
+    'Anyone can join, there is no whitelist. Play police, fire and EMS, a crew, a business, or just a normal life on Palm Shores Roleplay.',
   generator: 'v0.app',
   icons: {
     icon: [

@@ -5,14 +5,17 @@ import { RoleShowcase } from '@/components/role-showcase'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { StatusStrip } from '@/components/status-strip'
+import { getServerStatus } from '@/lib/fivem'
 
-export default function Page() {
+export default async function Page() {
+  const status = await getServerStatus()
+
   return (
     <>
       <SiteHeader />
       <main>
-        <Hero />
-        <StatusStrip />
+        <Hero playersOnline={status.players} />
+        <StatusStrip status={status} />
         <RoleShowcase />
         <FeaturesBento />
         <HowToJoin />
