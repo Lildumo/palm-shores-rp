@@ -136,7 +136,7 @@ export function BanAppealForm({
 
         {submitted && (
           <div className="rounded-xl border border-online/30 bg-online/10 p-4 text-xs text-online">
-            Ban appeal submitted! Staff with PSRP | Ban Perms can now review it.
+            Ban appeal submitted! Staff with NWRP Ban Appeal Team can now review it.
           </div>
         )}
 
