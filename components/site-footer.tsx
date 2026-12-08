@@ -40,7 +40,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-12 md:flex-row md:justify-between">
           <div className="flex flex-col gap-3">
             <Logo />
-            <p className="text-xs text-muted-foreground">A Los Santos FiveM roleplay server, open to everyone.</p>
+            <p className="text-xs text-muted-foreground">A Florida based FiveM roleplay server, open to everyone.</p>
           </div>
           <nav aria-label="Footer" className="flex gap-16">
             {columns.map((col) => (
@@ -56,7 +56,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="mx-auto flex max-w-5xl flex-col gap-2 border-t border-border/60 px-4 py-6 text-[11px] text-muted-foreground md:flex-row md:justify-between">
-          <p>{'© 2026 PalmSRP · Palm Shores Gaming Network'}</p>
+          <p>{'© 2026 New World RP · New World Gaming Network'}</p>
           <p>Not affiliated with Rockstar Games or Take-Two Interactive.</p>
         </div>
       </div>
