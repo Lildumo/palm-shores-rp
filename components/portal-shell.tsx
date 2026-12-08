@@ -44,7 +44,7 @@ const navGroups = [
     ],
   },
   {
-    label: 'PSRP Garage',
+    label: 'NWRP Garage',
     items: [
       { href: '/account#garage', label: 'My Garage', icon: CarFront },
     ],
