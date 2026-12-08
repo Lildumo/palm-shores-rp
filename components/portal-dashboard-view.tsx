@@ -89,7 +89,7 @@ export function PortalDashboardView({
             You&apos;re at the city limits
           </h1>
           <p className="mt-1.5 max-w-xl text-sm text-muted-foreground">
-            Your Community Member role couldn&apos;t be confirmed yet. Join the Palm Shores RP Discord and hit re-check below to unlock your portal.
+            Your Community Member role couldn&apos;t be confirmed yet. Join the New World RP Discord and hit re-check below to unlock your portal.
           </p>
           <div className="mt-4">
             <Button
@@ -111,7 +111,7 @@ export function PortalDashboardView({
             <div>
               <h2 className="flex items-center gap-2 font-bold">
                 <DiscordIcon className="size-4 text-discord" />
-                Join the Palm Shores RP Discord
+                Join the New World RP Discord
               </h2>
               <p className="mt-1.5 text-xs text-muted-foreground">
                 Portal access unlocks automatically once you receive the Community Member role.
@@ -123,7 +123,7 @@ export function PortalDashboardView({
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="size-1 rounded-full bg-accent" />
-                  PSRP Garage &amp; vehicle management
+                  NWRP Garage &amp; vehicle management
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="size-1 rounded-full bg-accent" />
@@ -191,7 +191,7 @@ export function PortalDashboardView({
             <div>
               <p className="font-semibold text-foreground">I can&apos;t join the Discord server</p>
               <p className="mt-0.5 text-muted-foreground">
-                Make sure you&apos;re not banned from the server and that <span className="text-foreground">discord.gg/psrpv2</span> works. Try a different browser or clearing your cache.
+                Make sure you&apos;re not banned from the server and that <span className="text-foreground">discord.gg/newworldrp</span> works. Try a different browser or clearing your cache.
               </p>
             </div>
             <div>
@@ -331,7 +331,7 @@ export function PortalDashboardView({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div id="garage" className="rounded-xl border border-border/70 bg-card/60 p-5">
           <CarFront className="size-5 text-accent" />
-          <h2 className="mt-3 font-bold">PSRP Garage</h2>
+          <h2 className="mt-3 font-bold">NWRP Garage</h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             View your owned custom imports, plates, and impound status.
           </p>
