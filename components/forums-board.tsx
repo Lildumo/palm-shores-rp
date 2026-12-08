@@ -59,7 +59,7 @@ export function ForumsBoard({ initialPosts }: { initialPosts: Post[] }) {
             Community Hub
           </p>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">
-            Palm Shores RP Forums
+            New World RP Forums
           </h1>
         </div>
         <Button onClick={() => setShowNewPost(!showNewPost)} className="gap-2">
@@ -148,7 +148,7 @@ export function ForumsBoard({ initialPosts }: { initialPosts: Post[] }) {
             <MessageSquare className="mx-auto size-7 text-muted-foreground" />
             <p className="mt-2 font-semibold">No threads yet</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Click &ldquo;New Thread&rdquo; above to start the first discussion in Palm Shores RP.
+              Click &ldquo;New Thread&rdquo; above to start the first discussion in New World RP.
             </p>
           </div>
         ) : (
