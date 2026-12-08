@@ -61,7 +61,7 @@ export function BanAppealQueue({ appeals, staffDisplayName, onUpdated }: QueuePr
         <div>
           <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-accent">
             <ShieldCheck className="size-3.5" />
-            PSRP | Ban Perms — {staffDisplayName}
+            Ban Appeal Team — {staffDisplayName}
           </p>
           <h2 className="mt-1 text-xl font-extrabold tracking-tight">Ban Appeal Review Queue</h2>
         </div>
